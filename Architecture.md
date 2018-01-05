@@ -12,3 +12,9 @@ Activities are mainly used to differentiate between entry points to Dir and are 
 
 * FileManagerActivity: The main entry point of the app. Presents the normal navigation and management UI, as well as the side nav and top level actions like search. 
 * IntentFilterActivity: Entry point for all secondary intents. It reads the intent, resolves any additional data the fragments might need and finally shows the right fragment for the task.
+
+# File Operations
+
+Any operation on files (copy, delete, etc) should be wrapped in a subclass of FileOperation, to transparently handle checking and granting external storage access permissions. 
+
+This class takes care of running the operation, checking the reason for success or failure, asking the user for write access if needed and retrying if permission has been granted. It also exposes an easy to extend interface that hides the internals so implementors of new operations only need to worry about executing the operation and displaying the status to the user. 
