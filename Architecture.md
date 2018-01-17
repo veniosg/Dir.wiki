@@ -15,6 +15,6 @@ Activities are mainly used to differentiate between entry points to Dir and are 
 
 # File Operations
 
-Any operation on files (copy, delete, etc) should be wrapped in a subclass of FileOperation, to transparently handle checking and granting external storage access permissions. 
+Any operation on files (copy, delete, etc) should be wrapped in a subclass of FileOperation, to allow transparent handling of external storage access permissions checks and grants. 
 
-This class takes care of running the operation, checking the reason for success or failure, asking the user for write access if needed and retrying if permission has been granted. It also exposes an easy to extend interface that hides the internals so implementors of new operations only need to worry about executing the operation and displaying the status to the user. 
+This class can be coordinated by a FileOperationRunner instance, which takes care of running the operation, checking the reason for success or failure, asking the user for write access if needed and retrying if permission has been granted. FileOperation exposes a simple interface so implementors of new operations only need to worry about executing the operation and displaying the status to the user, while still using the same, well-tested runner. 
